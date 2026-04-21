@@ -1,143 +1,143 @@
 # Radar Pet 🐾
 
-![Status do Projeto](https://img.shields.io/badge/status-ativo-brightgreen)
-![Versão do Python](https://img.shields.io/badge/python-3.8+-blue.svg)
+![Project Status](https://img.shields.io/badge/status-active-brightgreen)
+![Python Version](https://img.shields.io/badge/python-3.8+-blue.svg)
 ![Framework](https://img.shields.io/badge/framework-Flask-black.svg)
-![Licença](https://img.shields.io/badge/license-MIT-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-**Uma plataforma web full-stack para ajudar a comunidade a encontrar animais de estimação perdidos e reuní-los com suas famílias.**
+**A full-stack web platform to help the community find lost pets and reunite them with their families.**
 
-### ➡️ **[Acesse a Aplicação Online](https://radarpet.onrender.com)** ⬅️
+### ➡️ **[Access the Live Application](https://radarpet.onrender.com)** ⬅️
 
-O Radar Pet foi desenvolvido como uma solução completa para o problema comum de animais perdidos. A plataforma permite que usuários se cadastrem, publiquem anúncios detalhados de pets perdidos ou encontrados e gerenciem seus posts, tudo isso com um sistema de moderação para garantir um ambiente seguro.
+Radar Pet was developed as a complete solution to the common problem of lost animals. The platform allows users to register, post detailed listings for lost or found pets, and manage their posts — all backed by a moderation system to ensure a safe environment.
 
-![Vídeo de Demonstração do RadarPet](https://caminho/para/seu/gif_ou_video.mp4)
-
----
-
-## 📋 Tabela de Conteúdos
-
-* [Funcionalidades Principais](#-funcionalidades-principais)
-* [Stack de Tecnologias](#️-stack-de-tecnologias)
-* [Rodando o Projeto Localmente](#-rodando-o-projeto-localmente)
-* [Administração do Sistema](#-administração-do-sistema)
-* [Estrutura do Projeto](#-estrutura-do-projeto)
-* [Roadmap (Próximos Passos)](#-roadmap)
+![RadarPet Demo Video](https://caminho/para/seu/gif_ou_video.mp4)
 
 ---
 
-## ✨ Funcionalidades Principais
+## 📋 Table of Contents
 
-* **Autenticação Completa:** Sistema de cadastro e login de usuários para gerenciamento de conteúdo.
-* **Criação de Anúncios:** Formulários detalhados para pets perdidos ou encontrados, com upload de imagens e informações essenciais.
-* **Galeria Dinâmica:** Uma página principal que exibe todos os anúncios, carregados de forma assíncrona via API.
-* **Sistema de Moderação (Admin):**
-    * **Painel de Administrador:** Rota protegida onde apenas administradores podem visualizar e gerenciar denúncias.
-    * **Sistema de Denúncias:** Usuários podem denunciar anúncios por conteúdo impróprio.
-    * **Gestão de Conteúdo:** Administradores podem deletar anúncios que violam os termos de uso.
-* **Design Responsivo:** Interface adaptável para uma experiência de usuário consistente em desktops e dispositivos móveis.
+* [Key Features](#-key-features)
+* [Tech Stack](#️-tech-stack)
+* [Running the Project Locally](#-running-the-project-locally)
+* [System Administration](#-system-administration)
+* [Project Structure](#-project-structure)
+* [Roadmap (Next Steps)](#-roadmap)
 
-## 🛠️ Stack de Tecnologias
+---
 
-O projeto foi construído com um stack moderno e robusto, separando claramente as responsabilidades.
+## ✨ Key Features
+
+* **Full Authentication:** User registration and login system for content management.
+* **Listing Creation:** Detailed forms for lost or found pets, with image upload and essential information.
+* **Dynamic Gallery:** A main page displaying all listings, loaded asynchronously via API.
+* **Moderation System (Admin):**
+    * **Admin Panel:** A protected route where only administrators can view and manage reports.
+    * **Reporting System:** Users can report listings for inappropriate content.
+    * **Content Management:** Administrators can delete listings that violate the terms of use.
+* **Responsive Design:** Adaptive interface for a consistent user experience on desktops and mobile devices.
+
+## 🛠️ Tech Stack
+
+The project was built with a modern and robust stack, with a clear separation of responsibilities.
 
 * **Backend:**
-    * **Linguagem:** Python 3
+    * **Language:** Python 3
     * **Framework:** Flask
-    * **Servidor de Produção:** Gunicorn
+    * **Production Server:** Gunicorn
 * **Frontend:**
     * HTML5, CSS3, JavaScript
-* **Banco de Dados:**
+* **Database:**
     * PostgreSQL
     * **Driver:** `psycopg2`
-* **Infraestrutura & Deploy:**
-    * **Plataforma:** Render
-    * **Gerenciamento de Ambiente:** `python-dotenv`
+* **Infrastructure & Deploy:**
+    * **Platform:** Render
+    * **Environment Management:** `python-dotenv`
 
 ---
 
-## 🚀 Rodando o Projeto Localmente
+## 🚀 Running the Project Locally
 
-Siga os passos abaixo para configurar e executar o projeto em seu ambiente.
+Follow the steps below to set up and run the project in your environment.
 
-### Pré-requisitos
+### Prerequisites
 * Python 3.8+
 * Git
 * PostgreSQL
 
-### Guia de Instalação
+### Installation Guide
 
-1.  **Clone o Repositório:**
+1.  **Clone the Repository:**
     ```bash
     git clone [https://github.com/gabriel-wav/RadarPet.git](https://github.com/gabriel-wav/RadarPet.git)
     cd RadarPet
     ```
 
-2.  **Crie e Ative um Ambiente Virtual:**
+2.  **Create and Activate a Virtual Environment:**
     ```bash
     python -m venv venv
     # Windows
     .\venv\Scripts\activate
     ```
 
-3.  **Instale as Dependências:**
+3.  **Install Dependencies:**
     ```bash
     pip install -r requirements.txt
     ```
 
-4.  **Configure as Variáveis de Ambiente (`.env`):**
-    Crie um arquivo `.env` na raiz do projeto e configure suas credenciais do PostgreSQL local.
+4.  **Configure Environment Variables (`.env`):**
+    Create a `.env` file in the project root and set your local PostgreSQL credentials.
     ```ini
-    DB_USER=seu_usuario_postgres
-    DB_PASSWORD=sua_senha
+    DB_USER=your_postgres_user
+    DB_PASSWORD=your_password
     DB_HOST=localhost
     DB_PORT=5432
     DB_DATABASE=radar_pet
     ```
 
-5.  **Inicialize o Banco de Dados:**
-    Este comando criará o banco `radar_pet` e todas as tabelas necessárias.
+5.  **Initialize the Database:**
+    This command will create the `radar_pet` database and all the required tables.
     ```bash
     python database.py
     ```
 
-6.  **Execute a Aplicação:**
+6.  **Run the Application:**
     ```bash
     flask run
     ```
-    Acesse: [http://1227.0.0.1:5000](http://127.0.0.1:5000)
+    Access: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
 ---
 
-## 🔑 Administração do Sistema
+## 🔑 System Administration
 
-### Tornando um Usuário Administrador
+### Making a User an Administrator
 
-O sistema não possui uma interface para criar administradores por segurança. A operação é feita diretamente no banco de dados.
+The system does not have an interface for creating administrators for security reasons. The operation is performed directly in the database.
 
-1.  **Cadastre-se** na aplicação web normalmente.
-2.  **Conecte-se** ao seu banco de dados PostgreSQL usando uma ferramenta como DBeaver ou pgAdmin.
-3.  **Execute o seguinte comando SQL**, substituindo pelo e-mail do usuário que deseja promover:
+1.  **Register** on the web application as usual.
+2.  **Connect** to your PostgreSQL database using a tool such as DBeaver or pgAdmin.
+3.  **Run the following SQL command**, replacing the value with the email of the user you want to promote:
     ```sql
     UPDATE usuario
     SET is_admin = TRUE
-    WHERE e_mail = 'seu-email-de-admin@email.com';
+    WHERE e_mail = 'your-admin-email@email.com';
     ```
 
-### Acessando o Painel de Admin
+### Accessing the Admin Panel
 
-Após um usuário ser definido como administrador no banco, ele precisa atualizar sua sessão para que as novas permissões sejam reconhecidas.
+After a user is set as an administrator in the database, they need to refresh their session for the new permissions to be recognized.
 
-1.  Se o usuário estiver logado, ele deve primeiro **fazer logout**.
-2.  Em seguida, **fazer login novamente**.
+1.  If the user is logged in, they must first **log out**.
+2.  Then, **log in again**.
 
-Após o novo login, um botão **"Admin"** aparecerá no cabeçalho, dando acesso ao painel de moderação.
+After logging back in, an **"Admin"** button will appear in the header, granting access to the moderation panel.
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Project Structure
 
-A estrutura de pastas foi organizada para promover a separação de responsabilidades e a manutenibilidade.
+The folder structure was organized to promote separation of responsibilities and maintainability.
 
 ```
 radar-pet/
@@ -174,9 +174,9 @@ radar-pet/
 
 ## 🗺️ Roadmap
 
-Este projeto está em desenvolvimento ativo. Os próximos passos planejados incluem:
+This project is under active development. The next planned steps include:
 
-* [ ] Implementar busca por filtros (espécie, raça, localização).
-* [ ] Adicionar um sistema de comentários nos anúncios.
-* [ ] Integrar uma API de geolocalização para exibir um mapa.
-* [ ] Implementar a moderação proativa de imagens com uma API de IA (Google Cloud Vision).
+* [ ] Implement search by filters (species, breed, location).
+* [ ] Add a comment system on listings.
+* [ ] Integrate a geolocation API to display a map.
+* [ ] Implement proactive image moderation with an AI API (Google Cloud Vision).
